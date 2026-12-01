@@ -63,7 +63,7 @@ Capture::Capture()
 // prompt. A no-op everywhere without an audio session.
 void Capture::adoptDefaultInput()
 {
-    MakeASound::applySessionConfig({}, true);
+    MakeASound::applySessionConfig({}, {.wantsInput = true, .mayAskUser = true});
 
     streamConfig = manager->getDefaultInputConfig();
 
