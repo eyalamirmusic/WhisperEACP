@@ -2,6 +2,8 @@
 
 #include <NanoTest/NanoTest.h>
 
+#include <eacp/Core/Utils/Environment.h>
+
 #include <algorithm>
 #include <array>
 #include <chrono>
@@ -45,7 +47,7 @@ MakeASound::Buffer planarBlock(Span<float> data, int channels)
 
 bool liveCaptureRequested()
 {
-    return std::getenv("WHISPER_EACP_CAPTURE_TEST") != nullptr;
+    return eacp::getEnv("WHISPER_EACP_CAPTURE_TEST").has_value();
 }
 } // namespace
 

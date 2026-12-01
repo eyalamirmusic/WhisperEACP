@@ -57,8 +57,8 @@ inline constexpr auto oracleThreads = 4;
 // fetched beside the library it feeds, and nothing here loads it.
 inline std::filesystem::path ggmlModelPath()
 {
-    if (const auto* fromEnvironment = std::getenv("WHISPER_GGML_MODEL"))
-        return {fromEnvironment};
+    if (const auto fromEnvironment = eacp::getEnv("WHISPER_GGML_MODEL"))
+        return {*fromEnvironment};
 
     return {WHISPER_EACP_GGML_MODEL};
 }

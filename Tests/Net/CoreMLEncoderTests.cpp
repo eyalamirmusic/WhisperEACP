@@ -43,8 +43,7 @@ double millisecondsSince(Clock::time_point start)
 
 bool isSwitchedOn(const char* variable)
 {
-    const auto* value = std::getenv(variable);
-    return value != nullptr && std::string {value} == "1";
+    return eacp::getEnvValue(variable) == "1";
 }
 
 bool isAneRequired()

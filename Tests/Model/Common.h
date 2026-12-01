@@ -4,6 +4,7 @@
 
 #include <NanoTest/NanoTest.h>
 
+#include <eacp/Core/Utils/Environment.h>
 #include <eacp/Core/Utils/FilePath.h>
 
 #include <cstdlib>
@@ -139,8 +140,8 @@ inline bool nearlyEqual(float actual, float expected, float tolerance = 1.0e-6f)
 // wants, which is what the skips below are for.
 inline std::filesystem::path modelDirectory()
 {
-    if (const auto* fromEnvironment = std::getenv("WHISPER_MODEL_DIR"))
-        return {fromEnvironment};
+    if (const auto fromEnvironment = eacp::getEnv("WHISPER_MODEL_DIR"))
+        return {*fromEnvironment};
 
     return ModelFetch::directory();
 }

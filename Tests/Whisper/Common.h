@@ -33,8 +33,8 @@ inline bool hasWhisperModel()
 // own directory rather than a configure-time path.
 inline std::filesystem::path sampleDirectory()
 {
-    if (const auto* fromEnvironment = std::getenv("WHISPER_SAMPLE_DIR"))
-        return {fromEnvironment};
+    if (const auto fromEnvironment = eacp::getEnv("WHISPER_SAMPLE_DIR"))
+        return {*fromEnvironment};
 
     return {WHISPER_EACP_SAMPLE_DIR};
 }
