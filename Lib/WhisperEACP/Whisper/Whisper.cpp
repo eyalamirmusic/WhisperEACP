@@ -74,7 +74,6 @@ eacp::ML::ComputeUnits toCoreMLUnits(EncoderComputeUnits units)
 
     return eacp::ML::ComputeUnits::cpuAndNeuralEngine;
 }
-#endif
 
 std::string nameOfUnits(CoreMLComputeUnits units)
 {
@@ -92,6 +91,7 @@ std::string nameOfUnits(CoreMLComputeUnits units)
 
     return "cpuAndNeuralEngine";
 }
+#endif
 } // namespace
 
 bool coreMLRunsEnumeratedShapesOnTheCpu()
@@ -684,6 +684,7 @@ int Whisper::encodedPositions() const
                                       : audioContextPositions;
 }
 
+#if EACP_HAS_COREML
 namespace
 {
 std::string coreMLLoadFailure(const std::string& error)
@@ -691,6 +692,7 @@ std::string coreMLLoadFailure(const std::string& error)
     return "Core ML could not compile or load the encoder: " + error;
 }
 } // namespace
+#endif
 
 void Whisper::prepareCoreMLEncoder()
 {
@@ -791,7 +793,7 @@ void Whisper::switchEncoderToKernels()
     chosenEncoderBackend = EncoderBackend::kernels;
 }
 
-void Whisper::switchEncoderToCoreML(EncoderBackend backend)
+void Whisper::switchEncoderToCoreML([[maybe_unused]] EncoderBackend backend)
 {
 #if EACP_HAS_COREML
     const auto hostWeights = EncoderWeights {
