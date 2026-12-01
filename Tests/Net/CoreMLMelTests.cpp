@@ -31,8 +31,7 @@ namespace
 {
 bool isAneRequired()
 {
-    const auto* value = std::getenv("EACP_REQUIRE_ANE");
-    return value != nullptr && std::string {value} == "1";
+    return eacp::getEnvValue("EACP_REQUIRE_ANE") == "1";
 }
 
 bool canRun()

@@ -191,8 +191,7 @@ auto tTinyEnWeightsAreExactlyHalves =
         if (std::abs(value) > 65504.0f)
             return false;
 
-        auto exponent = 0;
-        std::frexp(value, &exponent);
+        const auto exponent = std::ilogb(value) + 1;
 
         const auto ulp = std::ldexp(1.0f, std::max(exponent, -13) - 11);
 

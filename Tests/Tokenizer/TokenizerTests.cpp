@@ -5,6 +5,8 @@
 #include <Miro/Unicode.h>
 #include <NanoTest/NanoTest.h>
 
+#include <eacp/Core/Utils/Environment.h>
+
 #include <algorithm>
 #include <cstdlib>
 #include <filesystem>
@@ -109,16 +111,16 @@ std::filesystem::path realTokenizerPath()
         return !path.empty() && std::filesystem::is_regular_file(path, error);
     };
 
-    if (const auto* fromEnvironment = std::getenv("WHISPER_TOKENIZER_JSON"))
-        return fromEnvironment;
+    if (const auto fromEnvironment = eacp::getEnv("WHISPER_TOKENIZER_JSON"))
+        return *fromEnvironment;
 
     if (exists(WHISPER_TOKENIZER_JSON_PATH))
         return WHISPER_TOKENIZER_JSON_PATH;
 
-    if (const auto* fromModelDirectory = std::getenv("WHISPER_MODEL_DIR"))
+    if (const auto fromModelDirectory = eacp::getEnv("WHISPER_MODEL_DIR"))
     {
         const auto inDirectory =
-            std::filesystem::path {fromModelDirectory} / "tokenizer.json";
+            std::filesystem::path {*fromModelDirectory} / "tokenizer.json";
 
         if (exists(inDirectory))
             return inDirectory;
