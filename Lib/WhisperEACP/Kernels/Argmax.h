@@ -188,7 +188,9 @@ struct ArgmaxFinal final : CandidateFold
                [&]
                {
                    auto chosen = candidate.index;
-                   write(result, row, select(chosen == unchosenIndex, 0u, chosen));
+                   write(result,
+                         firstResult + row,
+                         select(chosen == unchosenIndex, 0u, chosen));
                });
     }
 
@@ -196,8 +198,9 @@ struct ArgmaxFinal final : CandidateFold
     Uniform<UIntInputBuffer> partialIndices;
     Uniform<UIntOutputBuffer> result;
     Uniform<UInt> partialsPerRow;
+    Uniform<UInt> firstResult;
 
-    EACP_SHADER(partialValues, partialIndices, result, partialsPerRow)
+    EACP_SHADER(partialValues, partialIndices, result, partialsPerRow, firstResult)
 };
 
 // The two stages and the candidates between them. prepare() sizes the
@@ -224,7 +227,9 @@ public:
     // Two dispatches into the caller's pass: the candidates, then the answer.
     // logits is a range so a caller holding several rows can sample the last
     // of them without scanning the rest, and indices is one so the answer
-    // lands in the slot of a sequence the next step reads.
+    // lands in the slot of a sequence the next step reads. The final stage
+    // binds the whole of indices' buffer and writes at the slot's element,
+    // since Vulkan drops a bind at an offset off its storage alignment.
     void encode(eacp::GPU::ComputePass& pass,
                 const eacp::GPU::BufferRange& logits,
                 const eacp::GPU::Buffer& mask,

@@ -35,6 +35,10 @@ namespace WSP
 // wrote at the end of one step be the id this reads at the start of the next
 // without a trip through the host: a vocabulary is indexed, not measured, and
 // the buffer's element type says so on both backends.
+//
+// firstToken is where the ids start in that buffer. A sequence's slot is the
+// whole buffer and an element offset rather than a ranged bind, since Vulkan
+// drops a bind whose offset is not a multiple of its storage alignment.
 struct Embed final : ComputeProgram
 {
     Embed() { compile(); }
@@ -45,7 +49,7 @@ struct Embed final : ComputeProgram
         auto channel = position.x;
         auto step = position.y;
 
-        auto token = tokens[step];
+        auto token = tokens[firstToken + step];
 
         write(output,
               step * width + channel,
@@ -59,7 +63,9 @@ struct Embed final : ComputeProgram
     Uniform<OutputBuffer> output;
     Uniform<UInt> width;
     Uniform<UInt> firstPosition;
+    Uniform<UInt> firstToken;
 
-    EACP_SHADER(tokens, tokenTable, positionTable, output, width, firstPosition)
+    EACP_SHADER(
+        tokens, tokenTable, positionTable, output, width, firstPosition, firstToken)
 };
 } // namespace WSP

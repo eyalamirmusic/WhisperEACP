@@ -73,7 +73,9 @@ void Argmax::encode(ComputePass& pass,
 
     finalStage.partialValues = *partialValues;
     finalStage.partialIndices = *partialIndices;
-    finalStage.result = indices;
+    finalStage.result = BufferRange::of(*indices.buffer);
+    finalStage.firstResult =
+        (std::uint32_t) (indices.offset / sizeof(std::uint32_t));
     finalStage.partialsPerRow = (std::uint32_t) groups;
 
     finalStage.dispatchRows(pass, rowCount);

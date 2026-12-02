@@ -1018,7 +1018,9 @@ void KernelNet::runEmbed(const PendingOp& op)
     const auto& output = records[op.result];
     const auto width = output.shape.columns();
 
-    embedding.tokens = tokens.storage;
+    embedding.tokens = BufferRange::of(*tokens.storage.buffer);
+    embedding.firstToken =
+        (std::uint32_t) (tokens.storage.offset / sizeof(std::uint32_t));
     embedding.tokenTable = op.weight->buffer;
     embedding.positionTable = op.positionTable->buffer;
     embedding.output = output.storage;
